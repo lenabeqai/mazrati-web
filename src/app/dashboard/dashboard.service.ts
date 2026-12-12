@@ -1,10 +1,12 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { AuthService } from '../auth/auth.service';
+import { environment } from '../../environments/environment';
+
 
 @Injectable({ providedIn: 'root' })
 export class DashboardService {
-  private apiUrl = 'http://localhost:3000/api'//'https://farmtrackers.net/api';
+  private apiUrl = environment.apiUrl; //'http://localhost:3000/api'//'https://farmtrackers.net/api';
 
   constructor(private http: HttpClient, private auth:AuthService) {}
 

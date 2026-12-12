@@ -2,8 +2,8 @@ export const environment = {
 
 
       production: true,
-  apiUrl: 'https://api.farmtrackers.net/api',
-  uploadsUrl: 'https://farmtrackers.net'
+  apiUrl: 'https://mazrati-api.onrender.com/api',
+  uploadsUrl: 'https://mazrati-api.onrender.com'
 
   
 };

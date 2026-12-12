@@ -1,13 +1,14 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, interval, Observable, switchMap } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class NotificationService {
 
-  private apiUrl = 'http://localhost:3000/api/notifications'//'https://farmtrackers.net/api/notifications';
+  private apiUrl = `${environment.apiUrl}/notifications`;//'http://localhost:3000/api/notifications'//'https://farmtrackers.net/api/notifications';
 
   private notificationsSubject = new BehaviorSubject<any[]>([]);
   notifications$ = this.notificationsSubject.asObservable();

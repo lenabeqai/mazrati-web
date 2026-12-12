@@ -1,14 +1,15 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TreeService {
 
-  private apiUrl = 'http://localhost:3000/api/tree'//'https://farmtrackers.net/api/tree'; //'http://31.97.153.112:3000/api/tree';
-  private imgUrl = 'http://localhost:3000/api/images'//'https://farmtrackers.net/api/images'; //'http://31.97.153.112:3000/api/images';
+  private apiUrl = `${environment.apiUrl}/tree`;//'http://localhost:3000/api/tree'//'https://farmtrackers.net/api/tree'; //'http://31.97.153.112:3000/api/tree';
+  private imgUrl = `${environment.apiUrl}/images`;//'http://localhost:3000/api/images'//'https://farmtrackers.net/api/images'; //'http://31.97.153.112:3000/api/images';
 
   constructor(private http: HttpClient) { }
 

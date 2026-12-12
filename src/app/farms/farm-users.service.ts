@@ -2,13 +2,14 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { User } from '../users/user.service';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class FarmUsersService {
 
-   private apiUrl = 'http://localhost:3000/api/farmusers'//'https://farmtrackers.net/api/farmusers'; // adjust if needed
+   private apiUrl = `${environment.apiUrl}/farmusers`;//'http://localhost:3000/api/farmusers'//'https://farmtrackers.net/api/farmusers'; 
   
     constructor(private http: HttpClient) {}
   

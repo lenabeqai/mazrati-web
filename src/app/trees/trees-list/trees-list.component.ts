@@ -140,12 +140,6 @@ pages! : number[];
         return;
       }
   
-      /* const newTree = {
-      code: this.treeForm.get('code')?.value,
-      owner_notes: this.treeForm.get('owner_notes')?.value,
-      treestatus: this.treeForm.get('treestatus')?.value,
-      planted_at: this.treeForm.get('planted_at')?.value
-    };*/
   
       if (this.isEditMode)
       {

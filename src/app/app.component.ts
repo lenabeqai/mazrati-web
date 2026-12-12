@@ -10,7 +10,7 @@ import { distinctUntilChanged, take } from 'rxjs';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { LangService } from './services/lang.service';
 import localeAr from '@angular/common/locales/ar';
-import { OfflineService } from './services/offline.service';
+
 
 
 registerLocaleData(localeAr);
@@ -29,8 +29,7 @@ export class AppComponent implements OnInit {
   constructor(public auth: AuthService,
      private notifService: NotificationService,
       private translate: TranslateService, 
-      private lang:LangService,
-      public offlineService: OfflineService
+      private lang:LangService
     )
   {
 

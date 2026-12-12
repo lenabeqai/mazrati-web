@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { BehaviorSubject, Observable, tap } from 'rxjs';
 import { Router } from '@angular/router';
+import { environment } from '../../environments/environment';
 
 interface LoginResponse {
   token: string;
@@ -17,7 +18,7 @@ interface LoginResponse {
 })
 export class AuthService {
 
-  private apiUrl = 'http://localhost:3000/api/auth'//'https://farmtrackers.net/api/auth'//'http://31.97.153.112:3000/api/auth';
+  private apiUrl = `${environment.apiUrl}/auth`//'http://localhost:3000/api/auth'
 
   private currentUserSubject = new BehaviorSubject<any>(this.getUserFromStorage());
   currentUser$ = this.currentUserSubject.asObservable();

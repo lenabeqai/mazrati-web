@@ -1,0 +1,31 @@
+<div class="layout" *ngIf="auth.isLoggedIn(); else authPages">
+
+
+  <app-sidebar
+    [collapsed]="isCollapsed"
+    (toggle)="onToggle($event)">
+  </app-sidebar>
+
+  <div class="content" [class.collapsed]="isCollapsed">
+     <app-header></app-header>
+    <router-outlet></router-outlet>
+  </div>
+
+    <!-- show only on mobile -->
+  <app-mobile-nav class="mobile-only" />
+ 
+
+
+<!-- offline banner -->
+<div class="offline-banner" *ngIf="!offlineService.isOnline()">
+  <i class="bi bi-wifi-off"></i>
+  {{ 'common.offline' | translate }}
+</div>
+
+
+</div>
+
+<ng-template #authPages>
+
+  <router-outlet></router-outlet>
+</ng-template>

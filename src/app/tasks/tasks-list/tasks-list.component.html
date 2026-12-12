@@ -1,0 +1,421 @@
+<!--update task form-->
+
+    <div class="container mt-4" *ngIf="IsUpdate">
+
+  <div class="card shadow-sm">
+
+    <div class="card-header text-white" style="background-color: var(--color-primary);">
+      <h5 class="mb-0 fs-md">{{'titles.UploadTreePhoto' | translate}}</h5>
+    </div>
+
+    <div class="card-body">
+
+      <form [formGroup]="taskform">
+
+        <!-- Upload Image -->
+        <div class="mb-3">
+          <label class="form-label fs-sm">{{'titles.TreePhoto' | translate}}</label>
+         <!-- <input
+            type="file"
+            class="form-control"
+            accept="image/*"
+            (change)="onFileSelected($event)">-->
+
+     <div class="photo-capture">
+
+  <div class="preview" *ngIf="photoPreview">
+    <img [src]="photoPreview" alt="photo preview">
+    <button (click)="removePhoto()">
+      <i class="bi bi-x"></i>
+    </button>
+  </div>
+
+  <label class="capture-btn" *ngIf="!photoPreview">
+    <input 
+      type="file" 
+      accept="image/*" 
+      capture="environment"
+      (change)="onPhotoTaken($event)"
+      hidden>
+    <i class="bi bi-camera"></i>
+    <span>{{ 'common.takePhoto' | translate }}</span>
+  </label>
+  @if(!this.selectedFile && isSubmitted)
+  {
+<h6 class="error">{{'validation.uploadphoto' | translate}}</h6>
+  }
+</div>
+
+        </div>
+
+        <!-- Notes -->
+        <div class="mb-3">
+          <label class="form-label fs-sm">{{'titles.Notes' | translate}}</label>
+          <textarea
+            class="form-control"
+            rows="3"
+            placeholder="{{'titles.Addnotes' | translate}}"
+            formControlName="note">
+          </textarea>
+        </div>
+
+       <!--   <label>
+<input type="checkbox" formControlName="needsReview" />
+   {{'titles.needscheck' | translate}}
+</label>-->
+
+<div class="needs-check-wrap" [class.checked]="taskform.get('needsReview')?.value">
+  <label class="needs-check-label">
+
+    <div class="custom-checkbox" [class.checked]="taskform.get('needsReview')?.value">
+      <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+
+    <div class="needs-check-content">
+      <div class="needs-check-title">
+        <i class="bi bi-exclamation-triangle"></i>
+        {{ 'titles.needscheck' | translate }}
+      </div>
+    </div>
+
+    <!-- hidden real checkbox -->
+    <input type="checkbox" formControlName="needsReview" hidden>
+  </label>
+</div>
+
+        <div class="col-12 col-md-3 align-self-end d-flex flex-md-row flex-column gap-2">
+
+          <button
+            type="button"
+            class="btn fs-sm"
+            style="background-color: var(--color-text-secondary); color: #fff;"
+            (click)="IsUpdate = !IsUpdate">
+            {{'titles.cancel' | translate}}
+          </button>
+
+         <!-- <button
+            type="button"
+            class="btn btn-success fs-sm"
+            style="background-color: var(--color-primary);"
+            (click)="submit()">
+            {{'titles.CompleteTask' | translate}}
+          </button>-->
+
+
+  <button class="btn btn-success fs-sm" 
+    [disabled]="!selectedFile"
+    (click)="submit()" style="background-color: var(--color-primary);">
+    <span *ngIf="isComplete">
+      <span class="spinner-small"></span>
+       {{'titles.CompletingTask' | translate}}
+    </span>
+
+     <span *ngIf="!isComplete">{{'titles.CompleteTask' | translate}}</span>
+  </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>
+
+   <!--update task form-->
+
+<div *ngIf="!IsUpdate">
+
+
+  <div class="card custom-card mt-4">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span>{{ (IsUpdate ? 'titles.updatetask' : 'nav.tasks') | translate}}</span>
+    <button *ngIf = "authService.isAdmin() || authService.isOwner() || authService.isEngineer()" class="btn" style="background-color: var(--color-primary); color: #fff;" (click)="Addtask()">
+     {{'titles.addtask' | translate}}
+    </button>
+
+     <button *ngIf = "authService.isFarmer() && Showtasks" class="btn" style="background-color: var(--color-primary); color: #fff;" (click)="Back()">
+     {{'titles.Back' | translate}}
+    </button>
+  </div>
+
+  <div class="card-body">
+
+    <!-- loading spinner -->
+<div *ngIf="isLoading" class="loading-wrapper">
+  <div class="spinner"></div>
+  <p>{{'common.loading' | translate}}</p>
+</div>
+
+   
+<div >
+    <!-- Owner Tasks Table -->
+    <div class="table-responsive" *ngIf = "(authService.isAdmin() || authService.isOwner() || authService.isEngineer()) && !isLoading">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th >{{'titles.treecode' | translate}}</th>
+            <th>{{'titles.taskdate' | translate}}</th>
+            <th>{{'titles.farmername' | translate}}</th>
+            <th>{{'titles.farmernotes' | translate}}</th>
+            <th>{{'titles.tasktype' | translate}}</th>
+
+            <th>{{'titles.status' | translate}}</th>
+            <th></th>
+            
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let task of tasks">
+            <td>{{ task.task_type === 'check' ? task.tree_code : task.trees_codes }}</td>
+            <td>{{ task.task_date | date: 'fullDate' : '' : (lang.getCurrentLang() === 'ar' ? 'ar' : 'en')}}</td>
+            <td>{{ task.farmer_name }}</td>
+            <td>{{ task.note }}</td>
+            <td>{{ ('tasktypes.'+task.task_type) | translate }}</td>
+
+            <td>{{ ('status.'+ task.status) | translate }}</td>
+            <td>
+    <button *ngIf="task.status == 'Completed'"
+  class="btn fs-xs"
+  style="color: var(--color-secondary); border-color: var(--color-secondary);"
+  [routerLink]="['/farms', farmId, 'tasks', task.id, 'taskdetails']" >
+  
+  <i class="bi bi-check-circle-fill" ></i>
+  {{'titles.viewdetails' | translate}}
+</button>
+
+<!--<button *ngIf="task.status == 'Pending'"
+  class="btn btn-light btn-sm action-btn"
+  (click)="deleteTask(task)">
+  <i class="bi bi-trash text-danger"></i>
+</button>-->
+      </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!--pagination-->
+<ul class="pagination">
+ <li
+  class="page-item"
+  *ngFor="let p of visiblePages"
+  [class.active]="p === page"
+  [class.disabled]="p === '...'">
+
+  <ng-container *ngIf="p !== '...'; else dots">
+    <button
+      class="page-link"
+      (click)="changePage(+p)">
+      {{ p }}
+    </button>
+  </ng-container>
+
+  <ng-template #dots>
+    <span class="page-link">...</span>
+  </ng-template>
+
+</li>
+ 
+</ul>
+<!-------------------------old pagination---------------->
+
+<!--<nav *ngIf="totalPages > 1" class="mt-4">
+  <ul class="pagination justify-content-center">-->
+
+    <!-- Previous -->
+   <!-- <li class="page-item" [class.disabled]="page === 1">
+      <button
+        class="page-link"
+        (click)="changePage(page - 1)"
+        [disabled]="page === 1">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+    </li>-->
+
+    <!-- Page Numbers -->
+    <!--<li
+      class="page-item"
+      *ngFor="let p of pages"
+      [class.active]="p === page">
+
+      <button
+        class="page-link"
+        (click)="changePage(p)">
+        {{ p }}
+      </button>
+    </li>-->
+
+    <!-- Next -->
+    <!--<li class="page-item" [class.disabled]="page === totalPages">
+      <button
+        class="page-link"
+        (click)="changePage(page + 1)"
+        [disabled]="page === totalPages">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </li>
+
+  </ul>
+</nav>-->
+
+<!-------------------------old pagination---------------->
+    </div>
+
+
+    <!--/////////////////////////////   farmer templte   //////////////////////////-->
+
+    <div class="row p-md-4" *ngIf="authService.isFarmer() && (!Showtasks && !ShowCompletedtasks)">
+  <div class=" col-sm-4">
+    <div class="card ts-card" (click)="ShowDailyTasks()">
+      <div class="card-body">
+        <h5 class="card-title fs-lg text-center">{{'titles.dailytasks' | translate}}</h5>
+        <div></div>
+        <!--<a class="btn btn-sm" style="color: var(--color-secondary); border-color: var(--color-secondary);" (click)="ShowDailyTasks()">Show Tasks</a>-->
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-4">
+    <div class="card ts-card" (click)="ShowOtherTasks()">
+      <div class="card-body">
+        <h5 class="card-title fs-lg text-center">{{'titles.othertasks' | translate}}</h5>
+        <!--<a class="btn btn-sm" style="color: var(--color-secondary); border-color: var(--color-secondary);" (click)="ShowOtherTasks()">Show Tasks</a>-->
+      </div>
+    </div>
+  </div>
+
+  <div class="col-sm-4">
+    <div class="card ts-card" (click)="ShowCompletedTasks()">
+      <div class="card-body">
+        <h5 class="card-title fs-lg text-center">{{'titles.CompletedTasks' | translate}}</h5>
+        <!--<a class="btn btn-sm" style="color: var(--color-secondary); border-color: var(--color-secondary);" (click)="ShowOtherTasks()">Show Tasks</a>-->
+      </div>
+    </div>
+  </div>
+</div>
+        <!-- Farmer Daily Tasks Table -->
+    <div class="table-responsive" *ngIf="( Showtasks || ShowCompletedtasks) && !isLoading">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th *ngIf="ShowDaily">{{'titles.treecode' | translate}}</th>
+            <th *ngIf="!ShowDaily">{{'titles.requiredtrees' | translate}}</th>
+
+            <th>{{'titles.taskdate' | translate}}</th>
+            <th>{{'titles.assignedby' | translate}}</th>
+            <th *ngIf="ShowDaily">{{'titles.ownernotes' | translate}}</th>
+            <th>{{'titles.tasktype' | translate}}</th>
+
+            <th>{{'titles.status' | translate}}</th>
+            <th></th>
+
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let task of tasks">
+            <td *ngIf="ShowDaily && !ShowCompletedtasks">{{ task.code }}</td>
+            <td *ngIf="!ShowDaily && !ShowCompletedtasks">{{ task.trees_codes }}</td>
+            <td *ngIf="ShowCompletedtasks">{{ task.trees_codes ? task.trees_codes : task.code}}</td>
+            
+            <td>{{ task.task_date | date: 'fullDate' : '' : (lang.getCurrentLang() === 'ar' ? 'ar' : 'en') }}</td>
+            <td>{{ task.assignedby_name }}</td>
+            <td *ngIf="ShowDaily">{{ task.note }}</td>
+            <td>{{ ('tasktypes.'+task.task_type) | translate }}</td>
+
+            <td >{{ ('status.'+task.status) | translate }}</td>
+            <td >
+   
+    <button *ngIf="task.status == 'Pending'"
+  class="btn fs-xs"
+  style="color: var(--color-secondary); border-color: var(--color-secondary);"
+  (click)="editTask(task)">
+  
+  <i class="bi bi-check-circle-fill"></i>
+  {{'titles.completetask' | translate}}
+</button>
+
+  <p *ngIf="task.status == 'Completed'"
+  
+style="color: var(--color-primary);" >
+<i class="bi bi-check"></i>
+{{'status.Completed' | translate}}
+</p>
+
+
+      </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!--pagination-->
+
+    <ul class="pagination">
+ <li
+  class="page-item"
+  *ngFor="let p of visiblePages"
+  [class.active]="p === page"
+  [class.disabled]="p === '...'">
+
+  <ng-container *ngIf="p !== '...'; else dots">
+    <button
+      class="page-link"
+      (click)="changePage(+p)">
+      {{ p }}
+    </button>
+  </ng-container>
+
+  <ng-template #dots>
+    <span class="page-link">...</span>
+  </ng-template>
+
+</li>
+ 
+</ul>
+
+<!--<nav *ngIf="totalPages > 1" class="mt-4">
+  <ul class="pagination justify-content-center">-->
+
+    <!-- Previous -->
+    <!--<li class="page-item" [class.disabled]="page === 1">
+      <button
+        class="page-link"
+        (click)="changePage(page - 1)"
+        [disabled]="page === 1">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+    </li>-->
+
+    <!-- Page Numbers -->
+    <!--<li
+      class="page-item"
+      *ngFor="let p of pages"
+      [class.active]="p === page">
+
+      <button
+        class="page-link"
+        (click)="changePage(p)">
+        {{ p }}
+      </button>
+    </li>-->
+
+    <!-- Next -->
+    <!--<li class="page-item" [class.disabled]="page === totalPages">
+      <button
+        class="page-link"
+        (click)="changePage(page + 1)"
+        [disabled]="page === totalPages">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </li>
+
+  </ul>
+</nav>-->
+
+    </div>
+</div>
+  </div>
+</div>
+</div>
+
+

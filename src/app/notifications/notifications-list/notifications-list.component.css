@@ -1,0 +1,151 @@
+.notif-card {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: #ffffff;
+}
+
+/* unread — green left border */
+.notif-card.unread {
+  border: 0.5px solid #e0eed0;
+  border-left: 3px solid #639922;
+}
+.notif-card.unread:hover {
+  border-color: #97C459;
+  border-left-color: #639922;
+}
+
+/* read — gray left border */
+.notif-card.read {
+  border: 0.5px solid #eee;
+  border-left: 3px solid #ddd;
+}
+.notif-card.read:hover {
+  border-color: #ccc;
+  border-left-color: #ddd;
+}
+
+/* title */
+.notif-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #1a1a1a;
+}
+.notif-title.read {
+  font-weight: 400;
+  color: #aaa;
+}
+
+/* icon faded for read */
+.notif-card.read .notif-icon {
+  color: #f0f0f0;
+}
+.notif-card.read .notif-icon svg {
+  stroke: #aaa;
+}
+
+/* green dot for unread only */
+.unread-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #639922;
+  flex-shrink: 0;
+}
+
+.notif-desc {
+  font-size: 12px;
+  color: #888;
+  margin-top: 3px;
+  line-height: 1.5;
+}
+
+.notif-time {
+  font-size: 11px;
+  color: #aaa;
+  white-space: nowrap;
+  margin-top: 3px;
+
+}
+
+/* full page spinner wrapper */
+.loading-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: #888;
+  font-size: 13px;
+}
+
+/* spinner circle */
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #f0f0f0;
+  border-top: 3px solid #3B6D11;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 10px;
+}
+
+/* small spinner for buttons */
+.spinner-small {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  text-align: center;
+}
+
+.icon-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #EAF3DE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.icon-wrap .bi-bell {
+  font-size: 32px;
+  color: #3B6D11;
+}
+
+.title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #1a1a1a;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #888;
+  max-width: 260px;
+  line-height: 1.6;
+}

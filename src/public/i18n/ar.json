@@ -1,0 +1,220 @@
+{
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "farms": "المزارع",
+    "notifications": "الإشعارات",
+    "users": "المستخدمون",
+    "tasks": "المهام",
+    "trees": "الأشجار"
+  },
+  "common": {
+    "save": "حفظ",
+    "cancel": "إلغاء",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "add": "إضافة",
+    "search": "بحث",
+    "loading": "جاري التحميل...",
+    "noData": "لا توجد بيانات",
+    "confirm": "تأكيد",
+    "takePhoto":"التقط صورة",
+    "reset":"مسح",
+    "all":"الكل",
+    "offline": "أنت غير متصل بالإنترنت — يتم عرض البيانات المحفوظة مؤقتاً"
+  },
+  "auth": {
+    "login": "تسجيل الدخول",
+    "logout": "تسجيل الخروج",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور"
+  },
+  "notifications": {
+    "empty": "لا توجد إشعارات",
+    "emptyDesc": "ستظهر الإشعارات الجديدة هنا"
+  },
+  "confirm": {
+    "deleteTitle": "حذف العنصر؟",
+    "deleteMessage": "لا يمكن التراجع عن هذا الإجراء. سيتم حذف العنصر نهائياً."
+  },
+  "titles":{
+    "TreesStatus":"حالة الشجر",
+    "farmslist":"قائمة المزارع",
+    "name":"الاسم",
+    "ownername":"المالك",
+    "email":"البريد الالكتروني",
+    "role":"الدور",
+    "farm":"المزرعة",
+     "AddFarm":"اضافة مزرعة",
+    "UpdateFarm":"تعديل المزرعة",
+    "Back":"العودة",
+    "viewtasks":"عرض المهمات",
+    "viewtrees":"عرض الاشجار",
+    "farmname":"اسم المزرعة",
+    "owner":"المالك",
+    "cancel":"الغاء",
+    "FarmsList":"قائمة المزارع",
+    "treeslist":"قائمة الاشجار ",
+    "addtree":"اضف شجرة",
+    "updatetree":"تعديل الشجرة",
+    "treecode":"رمز الشجرة",
+    "ownernotes":"ملاحظات المالك",
+    "plantedat":"تاريخ الزراعة",
+    "status":"الحالة",
+    "treestatus":"حالة الشجرة",
+    "taskslist":"قائمة المهمات",
+    "updatetask":"تعديل المهمة",
+    "addtask":"اضف مهمة",
+    "farmernotes":"ملاحظات المزارع",
+    "farmername":"اسم المزارع",
+    "taskdate":"تاريخ المهمة",
+    "viewdetails":"عرض التفاصيل",
+    "assignedby":"تم التعيين بواسطة",
+    "completetask":"اكمل المهمة",
+    "addtasks":"اضافة مهمات",
+    "selectfarmer&trees": "اختر الشجر و المزارع",
+    "select":"اختر",
+    "selectfarmer":"اختر مزارع",
+    "createtask": "انشىء المهمة",
+    "taskdetails":"تفاصيل المهمة",
+    "taskstatus":"حالة المهمة",
+    "treephoto":"صورة الشجرة",
+    "userslist":"قائمة المستخدمين",
+    "adduser":"اضافة مستخدم",
+    "username":"اسم المستخدم",
+    "password":"كلمة المرور",
+    "updateuser":"تعديل مستخدم",
+    "WelcomeBackto":"اهلا بك في",
+    "Mazrati":"مزرعتي",
+    "Login":"تسجيل الدخول",
+    "Loggingin":"جاري تسجيل الدخول...",
+    "UploadTreePhoto":"تحميل صورة الشجرة",
+    "TreePhoto":"صورة الشجرة",
+    "Notes":"ملاحظات",
+    "Addnotes":"ادخل ملاحظات عن الشجرة",
+    "CompleteTask":"اكمل المهمة",
+    "Farm":"المزرعة",
+    "user":"المستخدم",
+    "Logout":"تسجيل الخروج",
+    "confirmText":"نعم",
+    "NotificationsList":"قائمة الاشعارات",
+    "tasktype":"نوع المهمة",
+    "dailytasks":"مهمات الفحص اليومية",
+    "othertasks":"مهمات التسميد, الري و رش المبيدات",
+    "requiredtrees":"الشجر",
+        "updatinguser": "جاري تحديث المستخدم...",
+    "addinguser":"جاري اضافة المستخدم...",
+     "creatingtask":"جاري انشاء المهمة ...",
+     "creatingtree":"جاري اضافة الشجرة ...",
+     "updatingtree":"جاري تحديث الشجرة ...",
+     "photos":"الصور",
+     "totaltasks":"اجمالي المهمات",
+     "noHistory":"لا يوجد معلومات",
+     "noPhotos": "لا يوجد صورة",
+     "treescodes":"رموز الشجر",
+     "history":"تاريخ الشجرة",
+     "uploadPhoto":"حمل الصورة",
+     "CompletingTask":"جاري انهاء المهمة ...",
+     "needscheck":"تحتاج للفحص"
+
+
+  },
+
+  "validation":{
+    "Farmnameisrequired":"اسم المزرعة مطلوب",
+    "ownerisrequired":"قم باختيار المالك",
+    "treecodeisrequired":"رمز الشجرة مطلوب",
+    "ownernotesisrequired":"ملاحظات المالك مطلوبة",
+    "treestatusisrequired":"حالة الشجرة مطلوبة",
+    "planteddateisrequired": "تاريخ الزراعة مطلوب",
+    "nameisrequired":"الاسم مطلوب",
+    "emailisrequired":"البريد الالكتروني مطلوب",
+    "Invalidemailformat":"البريد الالكتروني غير صالح",
+    "rolerequired":"الدور مطلوب",
+    "Passwordisrequired":"كلمة المرور مطلوبة",
+    "Minimum6characters":"ادخل على الاقل 6 حروف",
+    "Invalid credentials":"البريد الالكتروني او كلمة المرور غير صحيحة",
+    "uploadphoto":"صورة الشجرة مطلوبة"
+
+
+  },
+  "status":{
+    "Healthy":"صحية",
+    "Sick":"مريضة",
+    "Dead":"ميتة",
+    "Pending":"قيدالانتظار",
+    "Completed":"مكتمل"
+  },
+
+  "role":{
+    "OWNER":"مالك",
+    "ADMIN":"مسؤول",
+    "FARMER":"مزارع",
+    "ENGINEER":"مشرف"
+  },
+
+  "dashboard":{
+    "Total Farms":"اجمالي المزارع",
+    "Total Users":"اجمالي المستخدمين",
+    "Active Tasks":"المهمات الفعالة",
+    "Total Trees":"اجمالي الشجر",
+     "My Farms":"اجمالي المزارع",
+    "My Workers":"اجمالي العاملين",
+    "My Trees":"اجمالي الشجر"
+  },
+
+  "msgs":{
+    "DeleteUserfromfarm?":"هل انت متأكد من انك تريد ازالة المستخدم؟",
+    "DeleteTree":"هل انت متأكد من انك تريد ازالة السجرة؟",
+    "DeleteFarm":"هل انت متأكد من انك تريد ازالة المزرعة؟",
+    "DeleteUser":"هل انت متأكد من انك تريد ازالة المستخدم؟",
+    "Nonotificationsyet":"لا يوجد اشعارات بعد",
+    "Newnotificationswillappearhere.":"الاشعارات الجديدة سوف تظهر هنا",
+    "imageUploaded":"تم تحميل الصورة بنجاح",
+    "farmupdated":"تم تعديل معلومات المزرعة بنجاح",
+    "farmnotupdated":"فشل تعدبل معلومات المزرعة",
+    "farmadded":"تم اضافةالمزرعة بنجاح",
+    "farmnotadded":"فشل اضافة المزرعة",
+    "farmdeleted":"تم حذف المزرعة بنجاح",
+    "farmnotdeleted":"فشل حذف المزرعة",
+    "markedcompleted":"تم انهاء المهمة بنجاح",
+    "notmarkedcompleted":"فشل اكمال المهمة",
+    "treeupdated":"تم تعديل معلومات الشجرة بنجاح",
+    "treenotupdated":"فشل تعديل الشجرة",
+    "treeadded":"تم اضافة الشجرة بنجاح",
+    "treeaddfailed":"فشل اضافة الشجرة",
+    "treedeletedfailed":"فشل حذف الشجرة",
+    "treedeleted":"تم حذف الشجرة بنجاح",
+    "userupdated":"تم تعديل معلومات المستخدم بنجاح",
+    "userupdatefailed":"فشل تحديث معلومات المستخدم",
+    "useradded":"تم اضافة المستخدم بنجاح",
+    "useraddfailed":"فشل اضافة المستخدم",
+    "userdeletedfailed":"فشل ازالة المستخدم",
+    "userdeleted":"تم ازالة المستخدم بنجاح"
+
+
+  },
+
+  "notification":{
+    "New Task Assigned":"مهمة جديدة",
+    "A new task was added to you.":"تم اضافة مهمة جديدة لك",
+    "Task Completed":"تم اكمال المهمة",
+    "A task has been completed by a farmer.":"قام المزارع باكمال المهمة",
+    "tree Needs Check":"الشجرة بحاجة فحص"
+  },
+
+  "tasktypes":{
+    "spraying":"رش المبيدات",
+    "irrigation":"ري",
+    "fertilization":"تسميد",
+    "check":"فحص يومي"
+  },
+
+  "history": {
+  "fromDate": "من تاريخ",
+  "toDate": "إلى تاريخ",
+  "status": "الحالة",
+  "noResults": "لا توجد نتائج للفلتر المحدد",
+  "photos": "الصور",
+  "noPhotos": "لا توجد صور"
+}
+}

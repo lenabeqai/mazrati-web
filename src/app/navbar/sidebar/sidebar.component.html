@@ -1,0 +1,69 @@
+<div class="sidebar" [class.collapsed]="collapsed">
+
+  <!-- Header -->
+  <div class="sidebar-header">
+    <span class="brand" *ngIf="!collapsed">{{'titles.Mazrati' | translate}}</span>
+    <button class="toggle-btn" (click)="toggleSidebar()">
+      <i class="bi" [class.bi-chevron-left]="!collapsed"
+                     [class.bi-chevron-right]="collapsed"></i>
+    </button>
+  </div>
+
+  <!-- Menu -->
+  <ul class="nav flex-column mt-3">
+
+    <li class="nav-item" *ngIf="auth.isOwner() || auth.isAdmin()">
+      <a class="nav-link" routerLink="/dashboard" 
+      routerLinkActive="active-link"
+      [routerLinkActiveOptions]="{ exact: true }">
+        <i class="bi bi-house-door"></i>
+        <span *ngIf="!collapsed">{{ 'nav.dashboard' | translate }}</span>
+      </a>
+    </li>
+
+    <li class="nav-item" *ngIf="auth.isOwner() || auth.isAdmin() || auth.isEngineer()">
+      <a class="nav-link" routerLink="/farms" routerLinkActive="active-link">
+        <i class="bi bi-tree"></i>
+        <span *ngIf="!collapsed">{{ 'nav.farms' | translate }}</span>
+      </a>
+    </li>
+
+    <li class="nav-item" *ngIf="auth.isFarmer()">
+      <a class="nav-link" routerLink="/tasks" routerLinkActive="active-link">
+        <i class="bi bi-check2-square"></i>
+        <span *ngIf="!collapsed">{{ 'nav.tasks' | translate }}</span>
+      </a>
+    </li>
+
+     <li class="nav-item" *ngIf="auth.isAdmin()">
+      <a class="nav-link" routerLink="/users" routerLinkActive="active-link">
+        <i class="bi bi-check2-square"></i>
+        <span *ngIf="!collapsed">{{ 'nav.users' | translate }}</span>
+      </a>
+    </li>
+
+     <li class="nav-item" *ngIf="auth.isOwner()">
+      <a class="nav-link" routerLink="/farm-users" routerLinkActive="active-link">
+        <i class="bi bi-check2-square"></i>
+        <span *ngIf="!collapsed">{{ 'nav.users' | translate }}</span>
+      </a>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/notifications" routerLinkActive="active-link">
+        <i class="bi bi-bell"></i>
+        <span *ngIf="!collapsed">{{ 'nav.notifications' | translate }}</span>
+      </a>
+    </li>
+
+  </ul>
+
+  <!-- Footer -->
+  <div class="sidebar-footer">
+    <button class="logout-btn" (click)="logout()">
+      <i class="bi bi-box-arrow-right"></i>
+      <span *ngIf="!collapsed">{{'titles.Logout' | translate}}</span>
+    </button>
+  </div>
+
+</div>

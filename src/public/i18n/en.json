@@ -1,0 +1,227 @@
+{
+  "nav": {
+    "dashboard": "Dashboard",
+    "farms": "Farms",
+    "notifications": "Notifications",
+    "users": "Users",
+    "tasks": "Tasks",
+    "trees": "Trees"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "search": "Search",
+    "loading": "Loading...",
+    "noData": "No data found",
+    "confirm": "Confirm",
+    "takePhoto":"Take Photo",
+    "reset": "Reset",
+    "all":"All",
+    "offline": "You are offline — showing cached data"
+
+  },
+  "auth": {
+    "login": "Login",
+    "logout": "Logout",
+    "email": "Email",
+    "password": "Password"
+  },
+  "notifications": {
+    "empty": "No notifications yet",
+    "emptyDesc": "New notifications will appear here"
+  },
+  "confirm": {
+    "deleteTitle": "Delete this item?",
+    "deleteMessage": "This action cannot be undone. This will permanently delete the selected item."
+  },
+
+    "titles":{
+    "TreesStatus":"Trees Status",
+     "farmslist":"Farms List",
+    "name":"Name",
+    "ownername":"Owner Name",
+    "email":"Email ",
+    "role":"Role",
+    "farm":"Farm",
+    "AddFarm":"Add Farm",
+    "UpdateFarm":"Update Farm",
+    "Back":"Back",
+      "viewtasks":"View Tasks",
+    "viewtrees":"View Trees",
+    "farmname":"Farm Name",
+    "owner":"Owner",
+    "cancel":"Cancel",
+    "FarmsList":"Farms List",
+    "treeslist":"Trees List",
+    "addtree":"Add Tree",
+    "updatetree":"Update Tree",
+    "treecode":"Tree Code",
+    "ownernotes":"Owner Notes",
+    "plantedat":"Planted at",
+    "status":"Status",
+    "treestatus":"Tree Status",
+    "taskslist":"Tasks List",
+    "updatetask":"Update Task",
+    "addtask":"Add Task",
+    "farmernotes":"Farmer Notes",
+    "farmername":"Farmer Name",
+    "taskdate":"Task Date",
+    "viewdetails":"View Details",
+    "assignedby":"Assigned By",
+    "completetask":"Complete Task",
+    "addtasks":"Add Tasks",
+    "selectfarmer&trees":"Select Farmer & Trees",
+    "select":"Select",
+    "selectfarmer":"Select Farmer",
+    "createtask": "Create Task",
+    "taskdetails":"Task Details",
+    "taskstatus":"Task Status",
+    "treephoto":"Tree Photo",
+    "userslist":"Users List",
+    "adduser":"Add User",
+    "username":"User Name",
+    "password":"Password",
+    "updateuser":"Update User",
+     "WelcomeBackto":"Welcome Back to",
+    "Mazrati":"Mazrati",
+    "Login":"Login",
+    "Loggingin":"Logging in...",
+    "UploadTreePhoto":"Upload Tree Photo",
+    "TreePhoto":"Tree Photo",
+    "Notes":"Notes",
+    "Addnotes":"Add notes about the tree...",
+    "CompleteTask":"Complete Task",
+    "Farm":"Farm",
+    "user":"User",
+    "Logout":"Logout",
+    "confirmText":"Yes",
+    "NotificationsList":"Notifications List",
+    "tasktype":"Task Type",
+    "dailytasks":"daily check tasks",
+    "othertasks":"irrigation, fertilization and spraying tasks",
+    "requiredtrees":"trees list",
+    "updatinguser": "Updating User ...",
+    "addinguser":"Adding User ...",
+    "creatingtask":"Creating Task ...",
+     "creatingtree":"Creating Tree ...",
+     "updatingtree":"Updating Tree ...",
+     "photos":"photos",
+     "totaltasks":"Total Tasks",
+     "noHistory":"No History",
+     "noPhotos": "No Photo",
+     "treescodes":"Trees Codes",
+     "history":"Tree History",
+     "uploadPhoto":"upload Photo",
+     "CompletingTask":"Completing Task ...",
+     "needscheck":"Needs check"
+
+
+    
+  },
+
+    "validation":{
+    "Farmnameisrequired":"Farm name is required",
+    "ownerisrequired":"owner is required",
+    "treecodeisrequired":"tree code is required",
+    "ownernotesisrequired":"owner notes is required",
+    "treestatusisrequired":"tree status is required",
+    "planteddateisrequired": "planted date is required",
+    "nameisrequired":"Name is required",
+    "emailisrequired":"Email is required",
+    "Invalidemailformat":"Invalid email format",
+    "rolerequired":"Role is required",
+    "Passwordisrequired":"Password is required",
+    "Minimum6characters":"Minimum 6 characters",
+    "Invalid credentials":"Invalid credentials",
+    "uploadphoto":"Upload Photo required"
+
+
+
+
+
+
+  },
+
+    "status":{
+    "Healthy":"Healthy",
+    "Sick":"Sick",
+    "Dead":"Dead",
+    "Pending":"Pending",
+    "Completed":"Completed"
+  },
+
+    "role":{
+    "OWNER":"OWNER",
+    "ADMIN":"ADMIN",
+    "FARMER":"FARMER",
+    "ENGINEER":"ENGINEER"
+  },
+
+    "dashboard":{
+    "Total Farms":"Total Farms",
+    "Total Users":"Total Users",
+    "Active Tasks":"Active Tasks",
+    "Total Trees":"Total Trees",
+    "My Farms":"My Farms",
+    "My Workers":"My Workers",
+    "My Trees":"My Trees"
+  },
+  "msgs":{
+    "DeleteUserfromfarm?":"Are You Sure You Want To Delete User from farm?",
+    "DeleteTree":"Are You Sure You Want To Delete This Tree?",
+    "DeleteFarm":"Are You Sure You Want To Delete This Farm?",
+    "DeleteUser":"Are You Sure You Want To Delete This user?",
+    "Nonotificationsyet":"No notifications yet",
+    "Newnotificationswillappearhere.":"New notifications will appear here.",
+    "imageUploaded":"Image uploaded successfully",
+    "farmupdated":"Farm updated successfully",
+    "farmnotupdated":"Failed to update farm",
+    "farmadded":"Farm added successfully",
+    "farmnotadded":"Failed to add farm",
+    "farmdeleted":"farm deleted successfully",
+    "farmnotdeleted":"failed to delete farm",
+    "markedcompleted":"marked as completed successfully",
+    "notmarkedcompleted":"failed to complete task",
+    "treeupdated":"Tree updated successfully",
+    "treenotupdated":"Failed to update tree",
+    "treeadded":"Tree added successfully",
+    "treeaddfailed":"Failed to add tree",
+    "treedeletedfailed":"failed to delete tree",
+    "treedeleted":"tree deleted successfully",
+    "userupdated":"User updated successfully",
+    "userupdatefailed":"Failed to update user",
+    "useradded":"User added successfully",
+    "useraddfailed":"Failed to add user",
+    "userdeletedfailed":"failed to delete user",
+    "userdeleted":"user deleted successfully"
+
+
+  },
+
+  "notification":{
+    "New Task Assigned":"New Task Assigned",
+    "A new task was added to you.":"A new task was added to you",
+    "Task Completed":"Task Completed",
+    "A task has been completed by a farmer.":"A task has been completed by a farmer.",
+    "tree Needs Check":"Tree Needs Check"
+
+  },
+
+  "tasktypes":{
+    "spraying":"spraying pesticides",
+    "irrigation":"irrigation",
+    "fertilization":"fertilization",
+    "check":"check"
+  },
+    "history": {
+  "fromDate": "From Date ",
+  "toDate": "To Date ",
+  "status": "Status",
+  "noResults": "No Results Found",
+  "photos": "Photos",
+  "noPhotos": "No Photos"
+}
+}

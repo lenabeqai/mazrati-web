@@ -1,0 +1,223 @@
+<div>
+  
+  <app-confirm-dialog
+  [isVisible]="showConfirm"
+  title="{{'msgs.DeleteUserfromfarm?' | translate}}"
+  message=""
+  (confirmed)="onConfirmed()"
+  (cancelled)="onCancelled()">
+</app-confirm-dialog>
+
+  <div class="card custom-card mt-4">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span>{{'nav.users' | translate}}</span>
+    <button class="btn" style="background-color: var(--color-primary); color: #fff;" (click)="toggleform()">
+      
+      {{ (showForm ? 'titles.Back' : 'titles.adduser') | translate }}
+    </button>
+  </div>
+
+  <div class="card-body">
+
+    <!-- Add User Form -->
+     <form [formGroup]="userForm" (ngSubmit)="addUser()">
+    <div *ngIf="showForm" class="mb-4 border p-3 rounded bg-light">
+      <div class="d-flex flex-column gap-3 justify-content-center">
+        
+<div class="row g-3">
+
+    <div class="custom-floating col-md-6">
+
+  <div class="dropdown w-100">
+    <button
+      class="form-control dropdown-toggle"
+      type="button"
+      data-bs-toggle="dropdown"
+      [class.has-value]="userForm.get('farm_id')?.value "
+    >
+      {{   userForm.get('farm_id')?.value  || '' }}
+    </button>
+
+    <ul class="dropdown-menu w-100">
+    <li *ngFor="let farm of farms"><a class="dropdown-item" (click)="selectFarm(farm)">{{farm.name}}</a></li>
+    </ul>
+  </div>
+
+  <label>{{'titles.Farm' | translate}}</label>
+<div class="text-danger fs-12 fw-semibold" *ngIf="userForm.get('farm_id')?.touched && userForm.get('farm_id')?.invalid">
+    Farm is required
+  </div>
+</div>
+
+
+<div class="custom-floating col-md-6">
+
+  <div class="dropdown w-100">
+    <button
+      class="form-control dropdown-toggle"
+      type="button"
+      data-bs-toggle="dropdown"
+      [class.has-value]="userForm.get('role')?.value "
+    >
+    @if(userForm.get('role')?.value)
+{
+      {{ ( 'role.'+userForm.get('role')?.value) | translate }}
+}
+      @else
+      {
+      
+      }
+    </button>
+
+    <ul class="dropdown-menu w-100">
+    <!--<li><a class="dropdown-item" (click)="selectrole('ADMIN')">ADMIN</a></li>-->
+    <!--<li><a class="dropdown-item" (click)="selectrole('OWNER')">OWNER</a></li>-->
+    <li><a class="dropdown-item" (click)="selectrole('ENGINEER')">{{'role.ENGINEER' | translate}}</a></li>
+    <li><a class="dropdown-item" (click)="selectrole('FARMER')">{{'role.FARMER' | translate}}</a></li>
+    </ul>
+  </div>
+
+  <label>{{'titles.role' | translate}}</label>
+<div class="text-danger fs-12 fw-semibold" *ngIf="userForm.get('role')?.touched && userForm.get('role')?.invalid">
+    Role is required
+  </div>
+</div>
+
+<div class="custom-floating col-md-6">
+
+  <div class="dropdown w-100">
+    <button
+      class="form-control dropdown-toggle"
+      type="button"
+      data-bs-toggle="dropdown"
+      [class.has-value]="userForm.get('user_id')?.value "
+    >
+      {{   userForm.get('user_id')?.value  || '' }}
+    </button>
+
+    <ul class="dropdown-menu w-100" >
+    <li *ngFor="let user of allUsers"><a class="dropdown-item" (click)="selectUser(user)">{{user.name}}</a></li>
+    </ul>
+  </div>
+
+  <label>{{'titles.user' | translate}}</label>
+<div class="text-danger fs-12 fw-semibold" *ngIf="userForm.get('user_id')?.touched && userForm.get('user_id')?.invalid">
+    User is required
+  </div>
+</div>
+
+
+</div>
+        
+
+        <div class="col-12 col-md-3 align-self-end d-flex flex-md-row flex-column gap-2">
+
+              <button class="btn w-100 fs-xs" style="background-color: var(--color-text-secondary); color: #fff;" (click)="showForm = !showForm">
+            {{'titles.cancel' | translate}}
+          </button>
+          <button type="submit" [disabled]="userForm.invalid" class="btn btn-success w-100 fs-xs" style="background-color: var(--color-primary);" >
+            {{ (isEditMode ? 'titles.updateuser' : 'titles.adduser') | translate }}
+          </button>
+             
+        </div>
+      </div>
+    </div>
+</form>
+
+<!-- loading spinner -->
+<div *ngIf="isLoading" class="loading-wrapper">
+  <div class="spinner"></div>
+  <p>{{'common.loading' | translate}}</p>
+</div>
+
+    <!-- Users Table -->
+    <div *ngIf="!showForm && !isLoading" class="table-responsive">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>{{'titles.name' | translate}}</th>
+            <th>{{'titles.email' | translate}}</th>
+            <th>{{'titles.role' | translate}}</th>
+            <th>{{'titles.farm' | translate}}</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of users">
+            <td>{{ user.username }}</td>
+            <td>{{ user.useremail }}</td>
+            <td>
+              <span [ngClass]="getRoleClass(user.role)">
+                {{ 'role.'+user.role | translate }}
+              </span>
+            </td>
+            <td>{{user.farmname}}</td>
+
+            <td class="text-center">
+        <div class="d-flex justify-content-center gap-2">
+
+
+         <!-- <button 
+  class="btn btn-light btn-sm action-btn"
+  (click)="editUser(user)">
+  <i class="bi bi-pencil text-primary"></i>
+</button>-->
+
+<button 
+  class="btn btn-light btn-sm action-btn"
+  (click)="onDeleteClick(user)">
+  <i class="bi bi-trash text-danger"></i>
+</button>
+
+
+        </div>
+      </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!--pagination-->
+
+<nav *ngIf="totalPages > 1" class="mt-4">
+  <ul class="pagination justify-content-center">
+
+    <!-- Previous -->
+    <li class="page-item" [class.disabled]="page === 1">
+      <button
+        class="page-link"
+        (click)="changePage(page - 1)"
+        [disabled]="page === 1">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+    </li>
+
+    <!-- Page Numbers -->
+    <li
+      class="page-item"
+      *ngFor="let p of pages"
+      [class.active]="p === page">
+
+      <button
+        class="page-link"
+        (click)="changePage(p)">
+        {{ p }}
+      </button>
+    </li>
+
+    <!-- Next -->
+    <li class="page-item" [class.disabled]="page === totalPages">
+      <button
+        class="page-link"
+        (click)="changePage(page + 1)"
+        [disabled]="page === totalPages">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </li>
+
+  </ul>
+</nav>
+    </div>
+
+  </div>
+</div>
+</div>

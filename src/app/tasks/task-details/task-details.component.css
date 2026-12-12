@@ -1,0 +1,10 @@
+p{
+    border:1px solid var(--color-text-secondary);
+    border-radius: 10px;
+    padding:10px;
+}
+
+label{
+    color: var(--color-primary);
+    font-weight: 700;
+}

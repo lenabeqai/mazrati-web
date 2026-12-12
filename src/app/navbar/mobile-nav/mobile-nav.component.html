@@ -1,0 +1,66 @@
+<div class="tab-bar">
+
+  <!-- dashboard — owner & admin -->
+  <div class="tab-item"
+    *ngIf="auth.isOwner() || auth.isAdmin()"
+    [class.active]="isActive('/dashboard')"
+    routerLink="/dashboard">
+    <i class="bi bi-house-door"></i>
+    <span class="tab-label">{{'nav.dashboard' | translate}}</span>
+  </div>
+
+  <!-- farms — owner & admin -->
+  <div class="tab-item"
+    *ngIf="auth.isOwner() || auth.isAdmin() || auth.isEngineer()"
+    [class.active]="isActive('/farms')"
+    routerLink="/farms">
+    <i class="bi bi-tree"></i>
+    <span class="tab-label">{{'nav.farms' | translate}}</span>
+  </div>
+
+  <!-- tasks — farmer only -->
+  <div class="tab-item"
+    *ngIf="auth.isFarmer()"
+    [class.active]="isActive('/tasks')"
+    routerLink="/tasks">
+    <i class="bi bi-check2-square"></i>
+    <span class="tab-label">{{'nav.tasks' | translate}}</span>
+  </div>
+
+  <!-- users — admin -->
+  <div class="tab-item"
+    *ngIf="auth.isAdmin()"
+    [class.active]="isActive('/users')"
+    routerLink="/users">
+    <i class="bi bi-people"></i>
+    <span class="tab-label">{{'nav.users' | translate}}</span>
+  </div>
+
+  <!-- users — owner -->
+  <div class="tab-item"
+    *ngIf="auth.isOwner()"
+    [class.active]="isActive('/farm-users')"
+    routerLink="/farm-users">
+    <i class="bi bi-people"></i>
+    <span class="tab-label">{{'nav.users' | translate}}</span>
+  </div>
+
+  <!-- notifications — all roles -->
+  <div class="tab-item"
+    [class.active]="isActive('/notifications')"
+    routerLink="/notifications">
+    <div class="tab-icon-wrap">
+      <i class="bi bi-bell"></i>
+      <span class="tab-badge" *ngIf="unreadCount > 0">
+        {{ unreadCount > 99 ? '99+' : unreadCount }}
+      </span>
+    </div>
+    <span class="tab-label">{{'nav.notifications' | translate}}</span>
+  </div>
+
+    <div class="tab-item" (click)="logout()">
+    <i class="bi bi-box-arrow-right" style="color:#E24B4A;"></i>
+    <span class="tab-label" style="color:#E24B4A;">{{'titles.Logout' | translate}}</span>
+  </div>
+
+</div>

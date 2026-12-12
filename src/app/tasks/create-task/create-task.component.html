@@ -1,0 +1,209 @@
+<!--<input
+  type="text"
+  class="form-control mb-3"
+  placeholder="Search trees..."
+  (input)="onSearch($event)"
+/>-->
+
+<div>
+
+
+  <div class="card custom-card mt-4">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span> {{'titles.selectfarmer&trees' | translate}}</span>
+    
+  </div>
+
+  <div class="card-body">
+
+        <!-- loading spinner -->
+<div *ngIf="isLoading" class="loading-wrapper">
+  <div class="spinner"></div>
+  <p>{{'common.loading' | translate}}</p>
+</div>
+
+
+    <!-- Trees Table -->
+    <div class="table-responsive" *ngIf="!isLoading">
+
+      <div class="select-all-wrapper">
+
+  <label class="select-all-label">
+    <input
+      type="checkbox"
+      [checked]="isMasterChecked"
+      [disabled]="isSelectingAll"
+      (change)="toggleAllRows($any($event.target).checked)" />
+
+    <span>{{ 'titles.selectAllTrees' | translate }}</span>
+  </label>
+
+  <div class="loading-badge" *ngIf="isSelectingAll">
+    <div class="loading-spinner"></div>
+    <span>{{ 'titles.selectingTrees' | translate }}</span>
+  </div>
+
+</div>
+
+      <table class="table table-hover">
+        <thead>
+          <tr>
+  
+            <th>{{'titles.select' | translate}}</th>
+            <th>{{'titles.treecode' | translate}}</th>
+            <th>{{'titles.ownernotes' | translate}}</th>
+            <th>{{'titles.plantedat' | translate}}</th>
+            <th>{{'titles.status' | translate}}</th>
+
+
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let tree of trees">
+              <td>
+              <input 
+          type="checkbox" 
+          [checked]="isSelected(tree)" 
+          (change)="toggleTree(tree)" />
+      </td>
+            <td>{{ tree.code }}</td>
+            <td>{{ tree.owner_notes }}</td>
+            <td>{{ tree.planted_at | date: 'fullDate' : '' : (lang.getCurrentLang() === 'ar' ? 'ar' : 'en')}}</td>
+            <td>{{ ('status.'+tree.treestatus) | translate }}</td>
+            <td class="text-center">
+   
+      </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ul class="pagination">
+ <li
+  class="page-item"
+  *ngFor="let p of visiblePages"
+  [class.active]="p === page"
+  [class.disabled]="p === '...'">
+
+  <ng-container *ngIf="p !== '...'; else dots">
+    <button
+      class="page-link"
+      (click)="changePage(+p)">
+      {{ p }}
+    </button>
+  </ng-container>
+
+  <ng-template #dots>
+    <span class="page-link">...</span>
+  </ng-template>
+
+</li>
+ 
+</ul>
+       <!--pagination-->
+
+<!--<nav *ngIf="totalPages > 1" class="mt-4">
+  <ul class="pagination justify-content-center">
+
+
+    <li class="page-item" [class.disabled]="page === 1">
+      <button
+        class="page-link"
+        (click)="changePage(page - 1)"
+        [disabled]="page === 1">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+    </li>
+
+
+    <li
+      class="page-item"
+      *ngFor="let p of pages"
+      [class.active]="p === page">
+
+      <button
+        class="page-link"
+        (click)="changePage(p)">
+        {{ p }}
+      </button>
+    </li>
+
+
+    <li class="page-item" [class.disabled]="page === totalPages">
+      <button
+        class="page-link"
+        (click)="changePage(page + 1)"
+        [disabled]="page === totalPages">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </li>
+
+  </ul>
+</nav>-->
+
+    </div>
+    <div class="row g-3">
+
+          <div class="custom-floating col-md-4">
+ <label>{{'titles.selectfarmer' | translate}}</label>
+    <div class="dropdown w-100">
+    <button
+      class="form-control dropdown-toggle"
+      type="button"
+      data-bs-toggle="dropdown"
+    >
+      {{   selectedfarmername  || '' }}
+    </button>
+
+    <ul class="dropdown-menu w-100">
+    <li  *ngFor ="let user of farmUsers"><a class="dropdown-item" (click)="selectOwner(user)">{{user.username}}</a></li>
+   
+    </ul>
+  </div>
+
+</div>
+
+  <div class="custom-floating col-md-4">
+ <label>{{'titles.tasktype' | translate}}</label>
+    <div class="dropdown w-100">
+    <button
+      class="form-control dropdown-toggle"
+      type="button"
+      data-bs-toggle="dropdown"
+    >
+    @if(selectedtasktype)
+    {
+      {{ ('tasktypes.'+selectedtasktype ) | translate }}
+    }
+    @else
+    {
+
+    }
+      
+
+    </button>
+
+    <ul class="dropdown-menu w-100">
+    <li><a class="dropdown-item" (click)="selecttasktype('check')">{{'tasktypes.check' | translate}}</a></li>
+    <li><a class="dropdown-item" (click)="selecttasktype('fertilization')">{{'tasktypes.fertilization' | translate}}</a></li>
+    <li><a class="dropdown-item" (click)="selecttasktype('irrigation')">{{'tasktypes.irrigation' | translate}}</a></li>
+    <li><a class="dropdown-item" (click)="selecttasktype('spraying')">{{'tasktypes.spraying' | translate}}</a></li>
+
+   
+    </ul>
+  </div>
+
+</div>
+
+<button class="btn col-md-2" style="background-color: var(--color-primary); color: #fff; height: 40px; align-self: flex-end;" (click)="Createtask()">
+  
+   <span *ngIf="iscreating">
+    <span class="spinner-small"></span>
+    {{'titles.creatingtask' | translate}}
+  </span>
+  <span *ngIf="!iscreating">{{'titles.createtask' | translate}}</span>
+  
+</button>
+    </div>
+  </div>
+</div>
+</div>

@@ -1,0 +1,86 @@
+
+ <div class="container mt-4">
+
+  <div class="card shadow-sm">
+
+    <div class="card-header text-white" style="background-color: var(--color-primary);">
+      <h5 class="mb-0">{{'titles.taskdetails' | translate}}</h5>
+    </div>
+
+    <div class="card-body">
+
+      <div>
+
+        <div class="row">
+
+        <div class="mb-3 col-md-6">
+          <label class="form-label" *ngIf="taskdata.task_type === 'check'">{{'titles.treecode' | translate}}</label>
+          <label class="form-label" *ngIf="taskdata.task_type != 'check'">{{'titles.treescodes' | translate}}</label>
+
+          <p>{{ taskdata.task_type==='check' ? taskdata.tree_code : taskdata.trees_codes}}</p>
+        </div>
+
+           <div class="mb-3 col-md-6">
+          <label class="form-label">{{'titles.taskstatus' | translate}}</label>
+         <p>{{('status.'+taskdata.status) | translate}}</p>
+        
+        </div>
+</div>
+
+<div class="row">
+         <div class="mb-3 col-md-6">
+          <label class="form-label">{{'titles.farmername' | translate}}</label>
+         <p>{{taskdata.farmer_name}}</p>
+        
+        </div>
+
+         <div class="mb-3 col-md-6">
+          <label class="form-label">{{'titles.taskdate' | translate}}</label>
+         <p>{{taskdata.created_at | date:'fullDate' : '' : (lang.getCurrentLang() === 'ar' ? 'ar' : 'en')}}</p>
+        
+        </div>
+
+        </div>
+
+        <div class="row">
+
+           <div class="mb-3 col-md-6" *ngIf="taskdata.task_type != 'check'">
+          <label class="form-label">{{'titles.tasktype' | translate}}</label>
+         <p>{{('tasktypes.'+taskdata.task_type) | translate}}</p>
+        
+        </div>
+
+        <div class="mb-3 col-md-6" *ngIf="taskdata.task_type === 'check'">
+          <label class="form-label">{{'titles.farmernotes' | translate}}</label>
+         <p>{{taskdata.note}}</p>
+        
+        </div>
+
+    
+        <div class="mb-3 col-md-6" *ngIf="taskdata.task_type === 'check'">
+          <label class="form-label">{{'titles.treephoto' | translate}}</label>
+         <img class="rounded mx-auto d-block img-fluid" [src]="taskdata.imageurl">
+        
+        </div>
+</div>
+        <div class="col-12 col-md-3 align-self-end d-flex flex-md-row flex-column gap-2">
+
+          <button
+            type="button"
+            class="btn"
+            style="background-color: var(--color-text-secondary); color: #fff;"
+            (click)="Back()">
+            {{'titles.Back' | translate}}
+          </button>
+
+        </div>
+
+    </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+

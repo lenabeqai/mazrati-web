@@ -1,0 +1,42 @@
+<header class="header">
+  <div class="logo">
+    <div class="logo-icon"><!-- svg --></div>
+    <span class="logo-name">{{title}}</span>
+  </div>
+
+  <div class="right">
+    <div class="notif-wrap" routerLink="/notifications">
+  <i class="bi bi-bell"></i>
+  <span class="notif-badge" *ngIf="unreadCount >0">
+    {{ unreadCount > 99 ? '99+' : unreadCount }}
+  </span>
+</div>
+
+    <div class="divider"></div>
+
+    <div class="user" >
+      <div class="avatar">{{ userName | slice:0:2 | uppercase }}</div>
+      <div>
+        <div class="user-name">{{ userName }}</div>
+        <div class="user-role">{{ ('role.'+userRole) | translate }}</div>
+      </div>
+    </div>
+
+    <div class="lang-switch">
+      <button class="btn pg-light fs-xs" (click)="Changelang()">
+        {{currentlang}}
+      </button>
+  <!--<button 
+    (click)="lang.switchLang('ar')"
+    [class.active]="lang.getCurrentLang() === 'ar'">
+    ع
+  </button>
+  <button 
+    (click)="lang.switchLang('en')"
+    [class.active]="lang.getCurrentLang() === 'en'">
+    EN
+  </button>-->
+</div>
+
+  </div>
+</header>

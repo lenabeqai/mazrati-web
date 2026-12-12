@@ -1,0 +1,153 @@
+<div>
+
+  <app-confirm-dialog
+  [isVisible]="showConfirm"
+  title="{{'msgs.DeleteFarm' | translate}}"
+  message=""
+  (confirmed)="onConfirmed()"
+  (cancelled)="onCancelled()">
+</app-confirm-dialog>
+
+  <div class="card custom-card mt-4">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span>{{ 'nav.farms' | translate }}</span>
+    <button class="btn" style="background-color: var(--color-primary); color: #fff;" (click)="toggleform()" *ngIf="isAdmin">
+  
+     {{ (showForm ? 'titles.Back' : 'titles.AddFarm') | translate }}
+    </button>
+  </div>
+
+  <div class="card-body">
+
+    <!-- Add Farm Form -->
+     <form [formGroup]="farmForm" (ngSubmit)="addFarm()">
+    <div *ngIf="showForm" class="mb-4 border p-3 rounded bg-light">
+      <div class="d-flex flex-column gap-3 justify-content-center">
+        
+        <div class="row g-3">
+            
+        <div class="form-floating mb-3 col-md-6">
+           <input type="text" class="form-control" placeholder="FarmName"
+                 formControlName="FarmName">    
+
+            <label for="floatingInput">{{ 'titles.farmname' | translate }}</label>
+
+            <div *ngIf="farmForm.get('FarmName')?.touched">
+        <span class="text-danger fs-12 fw-semibold" *ngIf="farmForm.get('FarmName')?.errors?.['required']">
+             {{ 'validation.Farmnameisrequired' | translate }}
+        </span>
+</div>
+        </div>
+   
+
+
+        <!--</div>-->
+      
+<!--<div class="row g-3">-->
+
+    <div class="custom-floating col-md-6">
+
+  <div class="dropdown w-100">
+    <button
+      class="form-control dropdown-toggle"
+      type="button"
+      data-bs-toggle="dropdown"
+      [class.has-value]="farmForm.get('OwnerId')?.value "
+    >
+      {{   selectedownername  || '' }}
+    </button>
+
+    <ul class="dropdown-menu w-100">
+    <li  *ngFor ="let user of users"><a class="dropdown-item" (click)="selectOwner(user)">{{user.name}}</a></li>
+   
+    </ul>
+  </div>
+
+  <label>{{ 'titles.owner' | translate }}</label>
+<div class="text-danger fs-12 fw-semibold" *ngIf="farmForm.get('OwnerId')?.touched && farmForm.get('OwnerId')?.invalid">
+   {{ 'validation.ownerisrequired' | translate }} 
+  </div>
+</div>
+
+
+</div>
+        
+
+        <div class="col-12 col-md-3 align-self-end d-flex flex-md-row flex-column gap-2">
+
+              <button class="btn w-100" style="background-color: var(--color-text-secondary); color: #fff;" (click)="showForm = !showForm">
+            {{ 'titles.cancel' | translate }}
+          </button>
+          <button type="submit" [disabled]="farmForm.invalid" class="btn btn-success w-100" style="background-color: var(--color-primary);" >
+           {{ (isEditMode ? 'titles.UpdateFarm' : 'titles.AddFarm') | translate }}
+          </button>
+             
+        </div>
+      </div>
+    </div>
+</form>
+
+<!-- loading spinner -->
+<div *ngIf="isLoading" class="loading-wrapper">
+  <div class="spinner"></div>
+  <p>{{ 'common.loading' | translate }}</p>
+</div>
+
+    <!-- Farms Table -->
+    <div *ngIf="!showForm && !isLoading" class="table-responsive">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>{{ 'titles.name' | translate }}</th>
+            <th>{{ 'titles.ownername' | translate }}</th>
+            <th>{{ 'nav.trees' | translate }}</th>
+            <th>{{ 'nav.tasks' | translate }}</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let farm of farms">
+            <td>{{ farm.name }}</td>
+            <td>{{ farm.username }}</td>
+           <td>
+            <a 
+                [routerLink]="['/farms', farm.id, 'trees']" 
+                class="btn btn-sm" style="color: var(--color-secondary); border-color: var(--color-secondary);">
+                {{ 'titles.viewtrees' | translate }}
+            </a>
+          </td>
+           <td>
+            <a 
+                [routerLink]="['/farms', farm.id, 'tasks']" 
+                class="btn btn-sm" style="color: var(--color-secondary); border-color: var(--color-secondary);">
+                {{ 'titles.viewtasks' | translate }}
+            </a>
+          </td>
+
+            <td class="text-center" *ngIf="isAdmin">
+        <div class="d-flex justify-content-center gap-2">
+
+
+          <button 
+  class="btn btn-light btn-sm action-btn"
+  (click)="editFarm(farm)">
+  <i class="bi bi-pencil text-primary"></i>
+</button>
+
+<button 
+  class="btn btn-light btn-sm action-btn"
+  (click)="onDeleteClick(farm)">
+  <i class="bi bi-trash text-danger"></i>
+</button>
+
+
+        </div>
+      </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+</div>

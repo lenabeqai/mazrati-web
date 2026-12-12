@@ -1,0 +1,54 @@
+<div class="admin-dashboard">
+
+
+  <!-- Summary Cards -->
+  <div class="row g-4 mb-4">
+    <div class="col-12 col-sm-6 col-lg-3" *ngFor="let stat of stats">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="bi" [ngClass]="stat.icon"></i>
+        </div>
+        <div>
+          <div class="stat-value">{{ stat.value }}</div>
+          <div class="stat-title">{{ ('dashboard.'+stat.title) | translate }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="row g-4">
+
+    <!-- Trees Status -->
+    <div class="col-12 col-lg-6">
+      <div class="card custom-card">
+        <div class="card-header">
+         
+          {{ 'titles.TreesStatus' | translate }}
+        </div>
+        <div class="card-body">
+          <div *ngFor="let status of treeStatus" class="status-row">
+            <span>{{ ('status.'+ status.label) | translate }}</span>
+            <span>{{ status.value }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tasks Progress -->
+   <!-- <div class="col-12 col-lg-6">
+      <div class="card custom-card">
+        <div class="card-header">
+          Tasks Progress
+        </div>
+        <div class="card-body">
+          <p class="text-muted">
+            Chart placeholder (we'll add Chart.js next)
+          </p>
+        </div>
+      </div>
+    </div>-->
+
+  </div>
+</div>
+

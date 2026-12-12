@@ -1,0 +1,150 @@
+<div class="page">
+
+  <!-- tree info card -->
+  <div class="tree-card" *ngIf="tree">
+
+      <div class="tree-photo">
+
+    <img
+      *ngIf="tree.image_url"
+      [src]="tree.image_url"
+      alt="Tree Photo"
+      (click)="openImage(tree.image_url)">
+
+
+     <div class="tree-avatar" *ngIf="!tree.image_url">
+      <i class="bi bi-tree"></i>
+    </div>
+  </div>
+
+   
+    <div class="tree-info">
+      <div class="tree-code">{{ tree.code }} — {{ tree.farmname }}</div>
+      <div class="tree-farm">{{ tree.farmname }}</div>
+      <div class="tree-meta">
+        <span class="badge badge-green">
+          {{ ('status.' + tree.treestatus) | translate }}
+        </span>
+        <span class="badge badge-gray">
+          {{ 'titles.plantedat' | translate }}: {{ tree.planted_at | date:'dd/MM/yyyy' : '' : (lang.getCurrentLang() === 'ar' ? 'ar' : 'en') }}
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- filters -->
+<div class="filters">
+  <div class="filter-group">
+    <label class="filter-label">{{ 'history.fromDate' | translate }}</label>
+    <input type="date" class="filter-input" [(ngModel)]="dateFrom">
+  </div>
+  <div class="filter-group">
+    <label class="filter-label">{{ 'history.toDate' | translate }}</label>
+    <input type="date" class="filter-input" [(ngModel)]="dateTo">
+  </div>
+  <div class="filter-group">
+    <label class="filter-label">{{ 'history.status' | translate }}</label>
+    <select class="filter-input" [(ngModel)]="statusFilter">
+      <option value="">{{ 'common.all' | translate }}</option>
+      <option value="Completed">{{ 'status.Completed' | translate }}</option>
+      <option value="Pending">{{ 'status.Pending' | translate }}</option>
+
+    </select>
+  </div>
+  <div class="filter-actions">
+
+    <button class="btn btn-ghost" (click)="resetFilter()">
+      {{ 'common.reset' | translate }}
+    </button>
+  </div>
+</div>
+
+  <!-- stats row -->
+  <div class="stats-row" *ngIf="!isLoading">
+    <div class="stat">
+      <div class="stat-label">{{ 'titles.totaltasks' | translate }}</div>
+      <div class="stat-val">{{ history.length }}</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">{{ 'status.Completed' | translate }}</div>
+      <div class="stat-val stat-green">{{ completedCount }}</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">{{ 'titles.photos' | translate }}</div>
+      <div class="stat-val">{{ totalPhotos }}</div>
+    </div>
+  </div>
+
+  <!-- loading -->
+  <div class="loading-wrapper" *ngIf="isLoading">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- empty state -->
+  <div class="empty-state" *ngIf="!isLoading && history.length === 0">
+    <i class="bi bi-clock-history"></i>
+    <p>{{ 'titles.noHistory' | translate }}</p>
+  </div>
+
+  <!-- timeline -->
+  <div class="timeline" *ngIf="!isLoading && history.length > 0">
+    <div class="timeline-line"></div>
+
+    <div class="tl-item" *ngFor="let task of filteredHistory">
+      <div class="tl-dot" [ngClass]="getDotClass(task.status)"></div>
+
+      <div class="tl-card">
+
+        <!-- header -->
+        <div class="tl-header">
+          
+          <div class="tl-date">
+            <i class="bi bi-calendar3"></i>
+            {{ task.task_date | date:'dd MMMM yyyy': '' : (lang.getCurrentLang() === 'ar' ? 'ar' : 'en')  }}
+           : {{('tasktypes.'+task.task_type) | translate}}
+          </div>
+        
+          <span class="badge" [ngClass]="getBadgeClass(task.status)">
+            {{ ('status.' + task.status) | translate }}
+          </span>
+        </div>
+
+        <!-- meta -->
+        <div class="tl-meta">
+          <div class="tl-meta-item" *ngIf="task.farmername">
+            <i class="bi bi-person"></i>
+            {{ task.farmername }}
+          </div>
+          <div class="tl-meta-item" *ngIf="task.assignedbyname">
+            <i class="bi bi-person-check"></i>
+            {{ task.assignedbyname }}
+          </div>
+        </div>
+
+        <!-- note -->
+        <div class="tl-note" *ngIf="task.note">
+          {{ task.note }}
+        </div>
+
+        <!-- images -->
+        <div *ngIf="task.images?.length > 0">
+          
+          <div class="img-grid">
+            <div class="img-wrap" *ngFor="let img of task.images">
+              <img [src]="img.image_url" alt="tree image"
+                (click)="openImage(img.image_url)">
+             
+            </div>
+          </div>
+        </div>
+
+        <div *ngIf="!task.images || task.images.length === 0"
+          class="no-images">
+          {{ 'titles.noPhotos' | translate }}
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>

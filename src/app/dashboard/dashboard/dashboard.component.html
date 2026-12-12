@@ -1,0 +1,52 @@
+<!--<div class="dashboard-container">
+
+  <h2 class="mb-4">Dashboard</h2>
+
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-lg-3" *ngFor="let stat of stats">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="bi" [ngClass]="stat.icon"></i>
+        </div>
+        <div class="stat-info">
+          <div class="stat-value">{{ stat.value }}</div>
+          <div class="stat-title">{{ stat.title }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+
+
+    <div class="col-12 col-lg-8">
+      <div class="card custom-card">
+        <div class="card-header">
+          Recent Tasks
+        </div>
+        <div class="card-body">
+          <p class="text-muted">Here you will show latest tasks, images, or updates.</p>
+
+        </div>
+      </div>
+    </div>
+
+
+    <div class="col-12 col-lg-4">
+      <div class="card custom-card">
+        <div class="card-header">
+          Latest Notifications
+        </div>
+        <div class="card-body">
+          <p class="text-muted">Here you will show latest notifications.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div>-->
+
+<ng-container *ngIf="auth.isAdmin()">
+  <app-admin-dashboard></app-admin-dashboard>
+</ng-container>

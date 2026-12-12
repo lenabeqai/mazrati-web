@@ -1,0 +1,123 @@
+.form-control:focus{
+    border-color: var(--color-secondary);
+    box-shadow: none;
+}
+
+.form-control{
+    color: var(--color-text);
+    font-size: var(--fs-xs);
+    text-align: start;
+}
+
+.dropdown-item{
+    font-size: 12px;
+    color: var(--color-text);
+    
+}
+.dropdown-item:hover {
+  background-color: var(--color-primary);
+  color: white;
+  font-size: 12px;
+}
+
+.custom-floating {
+  position: relative;
+}
+
+.custom-floating label {
+  position: absolute;
+  top: 4px;
+  left: 12px;
+  color: #6c757d;
+  transition: 0.2s ease all;
+  pointer-events: none;
+  background: white;
+  padding: 0 5px;
+}
+
+.custom-floating .form-control {
+  height: 58px;
+  padding-top: 1.8rem;
+}
+
+.custom-floating .form-control.has-value + label,
+.custom-floating .form-control:focus + label {
+  top: -8px;
+  left: 10px;
+  font-size: 12px;
+  color: var(--color-primary);
+}
+
+.fs-12{
+    font-size: 12px;
+}
+
+td{
+
+  font-size: var( --fs-xs);
+  font-family: var(--font-primary);
+  color: var(--color-text);
+}
+
+.action-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pagination .page-link {
+  border-radius: 8px;
+  margin: 0 4px;
+  color: var(--color-secondary);
+  font-size: var(--fs-xs);
+   box-shadow: none;
+}
+
+.pagination .page-item.active .page-link {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  box-shadow: none;
+}
+
+/* full page spinner wrapper */
+.loading-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: #888;
+  font-size: 13px;
+}
+
+/* spinner circle */
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 3px solid #f0f0f0;
+  border-top: 3px solid #3B6D11;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-bottom: 10px;
+}
+
+/* small spinner for buttons */
+.spinner-small {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255,255,255,0.4);
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

@@ -1,0 +1,279 @@
+<div>
+
+  <app-confirm-dialog
+  [isVisible]="showConfirm"
+  title="{{'msgs.DeleteTree' | translate}}"
+  message=""
+  (confirmed)="onConfirmed()"
+  (cancelled)="onCancelled()">
+</app-confirm-dialog>
+
+  <div class="card custom-card mt-4">
+  <div class="card-header d-flex justify-content-between align-items-center">
+    <span>{{'nav.trees' | translate}}</span>
+    <button class="btn" style="background-color: var(--color-primary); color: #fff;" (click)="toggleform()">
+     {{ (showForm ? 'titles.Back' : 'titles.addtree') | translate }}
+    </button>
+  </div>
+
+  <div class="card-body">
+
+    <!-- Add Tree Form -->
+     <form [formGroup]="treeForm" (ngSubmit)="addTree()">
+    <div *ngIf="showForm" class="mb-4 border p-3 rounded bg-light">
+      <div class="d-flex flex-column gap-3 justify-content-center">
+        
+        <div class="row g-3">
+            
+        <div class="form-floating mb-3 col-md-6">
+           <input type="text" class="form-control" placeholder="code"
+                 formControlName="code">    
+
+            <label for="floatingInput">{{'titles.treecode' | translate}}</label>
+
+            <div *ngIf="treeForm.get('code')?.touched">
+        <span class="text-danger fs-12 fw-semibold" *ngIf="treeForm.get('code')?.errors?.['required']">
+             {{'validation.treecodeisrequired' | translate}}
+        </span>
+</div>
+        </div>
+   
+        <div class="form-floating mb-3 col-md-6">
+           <input type="text" class="form-control" placeholder="owner_notes"
+                 formControlName="owner_notes">    
+
+            <label for="floatingInput">{{'titles.ownernotes' | translate}}</label>
+
+            <div *ngIf="treeForm.get('owner_notes')?.touched">
+        <span class="text-danger fs-12 fw-semibold" *ngIf="treeForm.get('owner_notes')?.errors?.['required']">
+             {{'validation.ownernotesisrequired' | translate}}
+        </span>
+</div>
+        </div>
+
+
+        </div>
+      
+<div class="row g-3">
+
+    <div class="custom-floating col-md-6">
+
+  <div class="dropdown w-100">
+    <button
+      class="form-control dropdown-toggle"
+      type="button"
+      data-bs-toggle="dropdown"
+      [class.has-value]="treeForm.get('treestatus')?.value "
+    >
+      {{   selectedStatus ? ('status.'+selectedStatus| translate)  : '' }}
+    </button>
+
+    <ul class="dropdown-menu w-100">
+
+    <li><a class="dropdown-item" (click)="selectStatus('Healthy')">{{'status.Healthy' | translate}}</a></li>
+    <li><a class="dropdown-item" (click)="selectStatus('Sick')">{{'status.Sick' | translate}}</a></li>
+    <li><a class="dropdown-item" (click)="selectStatus('Dead')">{{'status.Dead' | translate}}</a></li>
+
+    </ul>
+  </div>
+
+  <label>{{'titles.treestatus' | translate}}</label>
+
+<div class="text-danger fs-12 fw-semibold" *ngIf="treeForm.get('treestatus')?.touched && treeForm.get('treestatus')?.invalid">
+   
+    {{'validation.treestatusisrequired' | translate}}
+  </div>
+</div>
+
+<div class="form-floating mb-3 col-md-6">
+           <input type="date" class="form-control" placeholder="planted_at"
+                 formControlName="planted_at">    
+
+            <label for="floatingInput">{{'titles.plantedat' | translate}}</label>
+
+            <div *ngIf="treeForm.get('planted_at')?.touched">
+        <span class="text-danger fs-12 fw-semibold" *ngIf="treeForm.get('planted_at')?.errors?.['required']">
+             {{'validation.planteddateisrequired' | translate}}
+        </span>
+</div>
+        </div>
+
+</div>
+        
+<div class="form-group">
+  <label class="field-label">{{ 'titles.TreePhoto' | translate }}</label>
+
+  <!-- preview -->
+  <div class="photo-preview" *ngIf="photoPreview">
+    <img [src]="photoPreview">
+    <button type="button" class="remove-btn" (click)="removePhoto()">
+      <i class="bi bi-x"></i>
+    </button>
+  </div>
+
+  <!-- upload area -->
+  <label class="upload-area" *ngIf="!photoPreview">
+    <input
+      type="file"
+      accept="image/*"
+      capture="environment"
+      (change)="onPhotoSelected($event)"
+      hidden>
+    <i class="bi bi-camera"></i>
+    <span>{{ 'titles.uploadPhoto' | translate }}</span>
+  </label>
+</div>
+
+        <div class="col-12 col-md-3 align-self-end d-flex flex-md-row flex-column gap-2">
+
+              <button class="btn w-100" style="background-color: var(--color-text-secondary); color: #fff;" (click)="showForm = !showForm">
+            {{'titles.cancel' | translate}}
+          </button>
+          <button type="submit" [disabled]="treeForm.invalid" class="btn btn-success w-100" style="background-color: var(--color-primary);" >
+
+             <span *ngIf="iscreating">
+    <span class="spinner-small"></span>
+    {{ (isEditMode ? 'titles.updatingtree' : 'titles.creatingtree') | translate }}
+  </span>
+  <span *ngIf="!iscreating">{{ (isEditMode ? 'titles.updatetree' : 'titles.addtree') | translate }}</span>
+
+          </button>
+             
+        </div>
+      </div>
+    </div>
+</form>
+
+
+<!-- loading spinner -->
+<div *ngIf="isLoading" class="loading-wrapper">
+  <div class="spinner"></div>
+  <p>{{'common.loading' | translate}}</p>
+</div>
+    <!-- Trees Table -->
+    <div *ngIf="!showForm && !isLoading" class="table-responsive">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th>{{'titles.treecode' | translate}}</th>
+            <th>{{'titles.ownernotes' | translate}}</th>
+            <th>{{'titles.plantedat' | translate}}</th>
+            <th>{{'titles.status' | translate}}</th>
+            <th></th>
+
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let tree of trees">
+            <td>{{ tree.code }}</td>
+            <td>{{ tree.owner_notes }}</td>
+            <td>{{ tree.planted_at | date: 'fullDate' : '' : (lang.getCurrentLang() === 'ar' ? 'ar' : 'en')}}</td>
+            <td>{{ ('status.'+ tree.treestatus) | translate }}</td>
+            <td>
+  <img *ngIf="tree.image_url"
+    [src]="getImageUrl(tree.image_url)"
+    style="width:40px; height:40px; border-radius:8px; object-fit:cover;">
+  <span *ngIf="!tree.image_url" class="no-photo">
+    <i class="bi bi-tree"></i>
+  </span>
+</td>
+            <td class="text-center">
+        <div class="d-flex justify-content-center gap-2">
+
+
+          <button 
+  class="btn btn-light btn-sm action-btn"
+  (click)="editTree(tree)">
+  <i class="bi bi-pencil text-primary"></i>
+</button>
+
+<button 
+  class="btn btn-light btn-sm action-btn"
+  (click)="onDeleteClick(tree)">
+  <i class="bi bi-trash text-danger"></i>
+</button>
+
+<!-- in your trees table -->
+<button class="btn btn-light fs-xs" (click)="goToHistory(tree.id)">
+  <i ></i>
+  {{ 'titles.history' | translate }}
+</button>
+
+        </div>
+      </td>
+          </tr>
+        </tbody>
+      </table>
+
+<!--pagination-->
+
+<ul class="pagination">
+ <li
+  class="page-item"
+  *ngFor="let p of visiblePages"
+  [class.active]="p === page"
+  [class.disabled]="p === '...'">
+
+  <ng-container *ngIf="p !== '...'; else dots">
+    <button
+      class="page-link"
+      (click)="changePage(+p)">
+      {{ p }}
+    </button>
+  </ng-container>
+
+  <ng-template #dots>
+    <span class="page-link">...</span>
+  </ng-template>
+
+</li>
+ 
+</ul>
+
+<!--<nav *ngIf="totalPages > 1" class="mt-4">
+  <ul class="pagination justify-content-center">-->
+
+    <!-- Previous -->
+   <!-- <li class="page-item" [class.disabled]="page === 1">
+      <button
+        class="page-link"
+        (click)="changePage(page - 1)"
+        [disabled]="page === 1">
+        <i class="bi bi-chevron-left"></i>
+      </button>
+    </li>-->
+
+    <!-- Page Numbers -->
+    <!--<li
+      class="page-item"
+      *ngFor="let p of pages"
+      [class.active]="p === page">
+
+      <button
+        class="page-link"
+        (click)="changePage(p)">
+        {{ p }}
+      </button>
+    </li>-->
+
+    <!-- Next -->
+    <!--<li class="page-item" [class.disabled]="page === totalPages">
+      <button
+        class="page-link"
+        (click)="changePage(page + 1)"
+        [disabled]="page === totalPages">
+        <i class="bi bi-chevron-right"></i>
+      </button>
+    </li>
+
+  </ul>
+</nav>-->
+
+    </div>
+
+  </div>
+</div>
+
+
+</div>
+

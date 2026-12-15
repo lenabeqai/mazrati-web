@@ -341,7 +341,8 @@ removePhoto() {
 
 getImageUrl(image_url : string){
 
-  return `http://localhost:3000${image_url}`;
+  
+  return `environment.uploadsUrl${image_url}`;
 }
 
 get visiblePages(): (number | string)[] {

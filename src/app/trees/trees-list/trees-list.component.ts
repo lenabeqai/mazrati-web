@@ -11,6 +11,7 @@ import { LoadingService } from '../../shared/loading.service';
 import { ConfirmDialogComponent } from '../../shared/confirm-dialog/confirm-dialog.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { LangService } from '../../services/lang.service';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-trees-list',
@@ -271,7 +272,7 @@ pages! : number[];
     });
   
 if(tree.image_url){
-    this.photoPreview = 'http://localhost:3000'+ tree.image_url;
+    this.photoPreview = environment.uploadsUrl + tree.image_url;
 
 }
     else

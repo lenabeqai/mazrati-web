@@ -5,6 +5,7 @@ import { TaskService } from '../task.service';
 import { ToastService } from '../../services/toast.service';
 import { TranslateModule } from '@ngx-translate/core';
 import { LangService } from '../../services/lang.service';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-task-details',
@@ -33,7 +34,7 @@ export class TaskDetailsComponent implements OnInit {
           console.log("task data", this.taskdata)
 
           if(this.taskdata.task_type === 'check')
-         this.taskdata.imageurl = 'http://localhost:3000'+this.taskdata.imageurl
+         this.taskdata.imageurl = environment.uploadsUrl+this.taskdata.imageurl
       },
 
       error:() =>{

@@ -8,6 +8,7 @@ import { TreeService } from '../tree.service';
 import { PageTitleService } from '../../shared/page-title.service';
 import { LangService } from '../../services/lang.service';
 import { FormsModule } from '@angular/forms';
+import { environment } from '../../../environments/environment';
 
 @Component({
   selector: 'app-tree-history',
@@ -52,7 +53,7 @@ statusFilter = '';
         this.tree = data.tree;
         
        if(this.tree.image_url){
-    this.tree.image_url = 'http://localhost:3000'+ this.tree.image_url;
+    this.tree.image_url = environment.uploadsUrl + this.tree.image_url;
 
 }
         this.history = data.history;
@@ -61,7 +62,7 @@ statusFilter = '';
         images: item.images
           ? item.images.map((image: any) => ({
               ...image,
-              image_url: 'https://farmtrackers.net' + image.image_url
+              image_url: environment.uploadsUrl + image.image_url
             }))
           : []
       }));

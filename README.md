@@ -45,7 +45,7 @@ There is no public sign-up: an admin creates every account.
 
 ## Tech
 
-- **Angular 18**: standalone components, lazy-loaded routes, `inject()` based guards and interceptors
+- **Angular 21**: standalone components, lazy-loaded routes, `inject()` based guards and interceptors
 - **Role-based routing**: a `roleGuard` reads the allowed roles from each route (`data: { roles: [...] }`) and sends other users to their own home page. This is for user experience only; the API checks every request again.
 - **HTTP interceptors**: one adds the JWT to every API request, one handles an expired session (401) in one place
 - **ngx-translate**: English and Arabic, switching the layout direction and the Bootstrap stylesheet (LTR / RTL)

@@ -342,7 +342,7 @@ removePhoto() {
 getImageUrl(image_url : string){
 
   
-  return `environment.uploadsUrl${image_url}`;
+  return environment.uploadsUrl+image_url;
 }
 
 get visiblePages(): (number | string)[] {
